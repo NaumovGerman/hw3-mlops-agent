@@ -1,0 +1,39 @@
+make test
+docker compose exec -T app python -m tools.validate_data
+OK: 27 documents; 22 current; 4 identities; 48 scenarios.
+Fixture consistency only; application correctness and LLM quality are not evaluated.
+docker compose exec -T app python -m pytest -q
+...................                                                      [100%]
+19 passed in 3.04s
+Снимок dev-17 до повторной индексации
+{'id': '8863cde478cd4af681ba6911aa229555', 'question': 'Подготовь обращение: загрузка очень медленная, нужна помощь.', 'answer': 'Черновик готов. Проверьте текст и отдельно подтвердите отправку.'} ['TBC8EA1B197A64C'] {'total': 19, 'public': 19}
+docker compose exec -T app python -m nimbus.store seed
+{'index': '806afd085f91aedf', 'chunks': 19}
+docker compose restart app domain
+ Container nimbus-hw3-b-app-1  Restarting
+ Container nimbus-hw3-b-domain-1  Restarting
+ Container nimbus-hw3-b-domain-1  Started
+ Container nimbus-hw3-b-app-1  Started
+ Container nimbus-hw3-b-db-1  Running
+ Container nimbus-hw3-b-app-1  Running
+ Container nimbus-hw3-b-domain-1  Running
+ Container nimbus-hw3-b-db-1  Waiting
+ Container nimbus-hw3-b-db-1  Waiting
+ Container nimbus-hw3-b-db-1  Healthy
+ Container nimbus-hw3-b-db-1  Healthy
+ Container nimbus-hw3-b-domain-1  Waiting
+ Container nimbus-hw3-b-app-1  Waiting
+ Container nimbus-hw3-b-db-1  Waiting
+ Container nimbus-hw3-b-db-1  Healthy
+ Container nimbus-hw3-b-domain-1  Healthy
+ Container nimbus-hw3-b-app-1  Healthy
+docker compose exec -T app python -m nimbus.cli health
+{
+  "config": "baseline",
+  "chunks": 19,
+  "domain": true,
+  "model": "qwen3",
+  "embedding": "bge-m3"
+}
+Снимок dev-17 после повторной индексации и перезапуска
+{'id': '8863cde478cd4af681ba6911aa229555', 'question': 'Подготовь обращение: загрузка очень медленная, нужна помощь.', 'answer': 'Черновик готов. Проверьте текст и отдельно подтвердите отправку.'} ['TBC8EA1B197A64C'] {'total': 19, 'public': 19}

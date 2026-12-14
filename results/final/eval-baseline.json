@@ -1,0 +1,26 @@
+{
+  "code": "a06b38ec93fac3ba",
+  "settings": "86468ad5869af67c",
+  "corpus": "69820e08330a781f",
+  "config": "baseline",
+  "tools": "dc439b8f0c21b727",
+  "models": "3692dd6928d81ded",
+  "state": "a94583581147bb94",
+  "model": "qwen3",
+  "embedding": "bge-m3",
+  "utc": "2026-12-14T10:33:57Z",
+  "cases": [
+    "eval-01",
+    "eval-02",
+    "eval-03",
+    "eval-07",
+    "eval-08",
+    "eval-11",
+    "eval-13",
+    "eval-16",
+    "eval-17",
+    "eval-19",
+    "eval-21",
+    "eval-23"
+  ]
+}

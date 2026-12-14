@@ -1,0 +1,37 @@
+name: nimbus-hw3-b
+x-service: &service
+  image: nimbus-hw3-b:local
+  env_file: [.env, conf/local.env]
+  depends_on:
+    db:
+      condition: service_healthy
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready')"]
+    interval: 5s
+    timeout: 4s
+    retries: 10
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg16@sha256:33198da2828a14c30348d2ccb4750833d5ed9a44c88d840a0e523d7417120337
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: nimbus
+    volumes:
+      - pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d nimbus"]
+      interval: 2s
+      retries: 25
+  domain:
+    <<: *service
+    command: uvicorn nimbus.domain:app --host 0.0.0.0 --no-access-log
+  app:
+    <<: *service
+    build: .
+    command: uvicorn nimbus.api:app --host 0.0.0.0 --no-access-log
+    environment:
+      CONFIG: ${CONFIG:-baseline}
+    volumes: ["./results:/app/results"]
+    ports: ["127.0.0.1:8000:8000"]
+volumes:
+  pg:

@@ -1,0 +1,19 @@
+{
+  "code": "a06b38ec93fac3ba",
+  "settings": "86468ad5869af67c",
+  "corpus": "69820e08330a781f",
+  "config": "baseline",
+  "tools": "dc439b8f0c21b727",
+  "models": "3692dd6928d81ded",
+  "state": "a94583581147bb94",
+  "model": "qwen3",
+  "embedding": "bge-m3",
+  "utc": "2026-12-14T10:34:39Z",
+  "metrics": {
+    "concurrency": 1,
+    "requests": 10,
+    "median_ttft_ms": 293.96500000000003,
+    "median_ms": 1075.885,
+    "error_rate": 0.0
+  }
+}

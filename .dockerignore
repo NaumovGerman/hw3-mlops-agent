@@ -1,0 +1,8 @@
+*
+!requirements.txt
+!nimbus/
+!data/
+!tests/
+!tools/
+!config.toml
+**/__pycache__
